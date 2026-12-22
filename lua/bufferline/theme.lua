@@ -6,7 +6,7 @@ local setting = {
 	bg = colors.nord0_gui,
 	buffer_bg = colors.nord0_gui,
 	buffer_bg_selected = colors.nord1_gui,
-	buffer_bg_visible = "#2A2F3A",
+	buffer_bg_visible = vim.o.background == "dark" and colors.nord1_gui or "#2A2F3A",
 	bold = true,
 	italic = true,
 }

@@ -188,7 +188,16 @@ theme.loadEditor = function()
 
 	-- Options:
 
-	--Set transparent background
+	-- Aurora selection and focus accents
+	if vim.o.background == "dark" then
+		editor.FloatBorder = { fg = nord.nord8_gui, bg = nord.float }
+		editor.CursorLineNr = { fg = nord.nord8_gui, style = bold }
+		editor.PmenuSel = { fg = nord.nord0_gui, bg = nord.nord8_gui }
+		editor.Search = { fg = nord.nord0_gui, bg = nord.nord13_gui }
+		editor.IncSearch = { fg = nord.nord0_gui, bg = nord.nord12_gui }
+		editor.CurSearch = editor.IncSearch
+	end
+
 	if vim.g.nord_disable_background then
 		editor.Normal = { fg = nord.nord4_gui, bg = nord.none } -- normal text and background color
 		editor.SignColumn = { fg = nord.nord4_gui, bg = nord.none }
@@ -450,7 +459,7 @@ theme.loadPlugins = function()
 
 		-- LspTrouble
 		LspTroubleText = { fg = nord.nord4_gui },
-		LspTroubleCount = { fg = nord.nord9_gui, bg = nord.nord10_gui },
+		LspTroubleCount = { fg = vim.o.background == "dark" and nord.nord0_gui or nord.nord9_gui, bg = nord.nord10_gui },
 		LspTroubleNormal = { fg = nord.nord4_gui, bg = nord.sidebar },
 
 		-- Diff
